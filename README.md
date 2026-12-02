@@ -1,5 +1,7 @@
 # EXPERIMENT 5
 ## AUDITING CLOUD ACTIVITY USING AWS CLOUDTRAIL
+## Reg no : 212225100018
+## Name : Jagan Kumar V
 
 ### Objective
 To audit and monitor cloud activity in AWS using **AWS CloudTrail** by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
