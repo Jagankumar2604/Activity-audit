@@ -100,16 +100,16 @@ Record:
 
 | Parameter | Observation |
 | :--- | :--- |
-| **Event Time** | `[Enter Event Time]` |
-| **User Name** | `[Enter User Name]` |
-| **Event Name** | `AutomatedDefaultVpcCreation` |
-| **Event Source** | `ec2.amazonaws.com` |
-| **AWS Region** | `[Enter AWS Region]` |
-| **Read-only** | `[Enter Read-only Status]` |
-| **Error Code** | `[Enter Error Code / None]` |
+| **Event Time** |November 07, 2026, 15:42:50 (UTC+05:30)|
+| **User Name** | resource-explorer-2|
+| **Event Name** |ListAccessPoints |
+| **Event Source** |s3.amazonaws.com |
+| **AWS Region** | eu-north-1|
+| **Read-only** |True|
+| **Error Code** | None|
 | **Activity** | Automated default VPC creation |
 
-> **Screenshot 4:** `![Second CloudTrail Event Details](screenshots/04_second_cloudtrail_event_details.png)`
+> **Screenshot 4:** <img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/9090b386-720a-4245-95ec-5ff023f5db80" />
 
 ---
 
@@ -120,13 +120,13 @@ Compare the two CloudTrail events:
 
 | Parameter | Event 1 | Event 2 |
 | :--- | :--- | :--- |
-| **Event Time** | `[Enter Event 1 Time]` | `[Enter Event 2 Time]` |
-| **User Name** | `[Enter Event 1 User]` | `[Enter Event 2 User]` |
-| **Event Name** | `CreateBucket` | `AutomatedDefaultVpcCreation` |
-| **Event Source** | `s3.amazonaws.com` | `ec2.amazonaws.com` |
-| **AWS Region** | `[Enter Event 1 Region]` | `[Enter Event 2 Region]` |
-| **Read-only** | `[Enter Read-only Status]` | `[Enter Read-only Status]` |
-| **Error Code** | `[Enter Error Code / None]` | `[Enter Error Code / None]` |
+| **Event Time** | November 23, 2026, 13:36:30 (UTC+05:30) | November 07, 2026, 15:42:50 (UTC+05:30) |
+| **User Name** | resource-explorer-2 | resource-explorer-2 |
+| **Event Name** | ListBuckets | ListAccessPoints |
+| **Event Source** | s3.amazonaws.com | s3.amazonaws.com  |
+| **AWS Region** | eu-north-1 | eu-north-1 |
+| **Read-only** | True | True |
+| **Error Code** | None | None |
 | **Activity** | S3 bucket creation | Automated VPC creation |
 
 ---
@@ -146,10 +146,9 @@ Prepare a final audit table using the observed CloudTrail records:
 
 | Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[Enter Time]` | `[Enter User]` | `CreateBucket` | Amazon S3 | `[Enter Region]` | `[Yes/No]` | `[Success/Error]` | S3 bucket creation |
-| `[Enter Time]` | `[Enter User]` | `AutomatedDefaultVpcCreation` | Amazon EC2 | `[Enter Region]` | `[Yes/No]` | `[Success/Error]` | Automated VPC creation |
+| November 23, 2026, 13:36:30 (UTC+05:30) | resource-explorer-2 | ListBuckets | Amazon S3 (`s3.amazonaws.com`) | eu-north-1 | True | Success (Error Code: None) | S3 bucket creation  |
+| November 07, 2026, 15:42:50 (UTC+05:30) | resource-explorer-2 | ListAccessPoints | Amazon S3 (`s3.amazonaws.com`) | eu-north-1 | True | Success (Error Code: None) | Automated VPC creation |
 
-> **Screenshot 5:** `![Final Audit / Observation Table](screenshots/05_final_audit_table.png)`
 
 ---
 
